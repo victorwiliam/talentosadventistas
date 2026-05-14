@@ -65,10 +65,23 @@
                 </div>
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center">
-                    <button class="text-gray-600 hover:text-brand-blue">
-                        <i class="fa-solid fa-bars text-2xl"></i>
+                    <button onclick="toggleMobileMenu()" class="text-gray-600 hover:text-brand-blue transition-colors">
+                        <i id="mobileMenuIcon" class="fa-solid fa-bars text-2xl"></i>
                     </button>
                 </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-gray-100 px-4 pt-2 pb-6 space-y-1 shadow-lg absolute w-full left-0 top-20">
+            <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 transition-colors">Buscar Vagas</a>
+            <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 transition-colors">Para Empresas</a>
+            <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 transition-colors">Instituições</a>
+            <div class="pt-4 flex flex-col gap-3 px-3">
+                <button class="w-full text-brand-blue font-medium hover:bg-gray-50 py-2.5 border border-brand-blue rounded-lg transition-colors">Entrar</button>
+                <button class="w-full bg-brand-blue hover:bg-brand-accent text-white py-2.5 rounded-lg font-medium transition-colors shadow-sm">
+                    Cadastrar Currículo
+                </button>
             </div>
         </div>
     </header>
@@ -373,6 +386,23 @@
             document.getElementById('searchInput').value = '';
             document.getElementById('locationInput').value = '';
             renderJobs(jobsDatabase);
+        }
+
+        // --- Lógica do Menu Mobile ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('mobileMenuIcon');
+            
+            menu.classList.toggle('hidden');
+            
+            // Troca o ícone de hambúrguer para o "X" quando aberto
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
         }
 
         // --- Lógica do Modal ---
