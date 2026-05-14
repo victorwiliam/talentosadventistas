@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rede Adventista de Talentos | Vagas</title>
+    <title>Vagas para Sabatistas | Empregos com Sábado Livre</title>
     <!-- Tailwind CSS para estilização refinada -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome para Ícones -->
@@ -42,24 +42,24 @@
 <body class="font-sans text-gray-800 antialiased flex flex-col min-h-screen">
 
     <!-- Navegação -->
-    <header class="bg-white shadow-sm sticky top-0 z-50">
+    <header id="main-header" class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <div class="flex items-center gap-3 cursor-pointer" onclick="resetSearch()">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
                     <i class="fa-solid fa-hands-holding-circle text-3xl text-brand-blue"></i>
                     <div>
-                        <h1 class="text-xl font-bold text-brand-blue leading-tight">Rede Talentos</h1>
-                        <span class="text-xs text-gray-500 font-medium tracking-wider uppercase">Adventistas</span>
+                        <h1 class="text-xl font-bold text-brand-blue leading-tight">Vagas para</h1>
+                        <span class="text-xs text-gray-500 font-medium tracking-wider uppercase">Sabatistas</span>
                     </div>
                 </div>
                 <nav class="hidden md:flex space-x-8">
-                    <a href="#" class="text-gray-600 hover:text-brand-blue font-medium transition-colors">Buscar Vagas</a>
-                    <a href="#" class="text-gray-600 hover:text-brand-blue font-medium transition-colors">Para Empresas</a>
-                    <a href="#" class="text-gray-600 hover:text-brand-blue font-medium transition-colors">Instituições</a>
+                    <a href="#" onclick="navigateTo('home'); return false;" class="text-gray-600 hover:text-brand-blue font-medium transition-colors">Buscar Vagas</a>
+                    <a href="#" onclick="navigateTo('empresas'); return false;" class="text-gray-600 hover:text-brand-blue font-medium transition-colors">Para Empresas</a>
+                    <a href="#" onclick="navigateTo('instituicoes'); return false;" class="text-gray-600 hover:text-brand-blue font-medium transition-colors">Instituições</a>
                 </nav>
                 <div class="hidden md:flex items-center space-x-4">
-                    <button class="text-brand-blue font-medium hover:text-brand-accent transition-colors">Entrar</button>
-                    <button class="bg-brand-blue hover:bg-brand-accent text-white px-5 py-2.5 rounded-lg font-medium transition-colors shadow-sm">
+                    <button onclick="navigateTo('login')" class="text-brand-blue font-medium hover:text-brand-accent transition-colors">Entrar</button>
+                    <button onclick="navigateTo('cadastro')" class="bg-brand-blue hover:bg-brand-accent text-white px-5 py-2.5 rounded-lg font-medium transition-colors shadow-sm">
                         Cadastrar Currículo
                     </button>
                 </div>
@@ -74,117 +74,302 @@
 
         <!-- Mobile Dropdown Menu -->
         <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-gray-100 px-4 pt-2 pb-6 space-y-1 shadow-lg absolute w-full left-0 top-20">
-            <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 transition-colors">Buscar Vagas</a>
-            <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 transition-colors">Para Empresas</a>
-            <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 transition-colors">Instituições</a>
+            <a href="#" onclick="navigateTo('home'); return false;" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 transition-colors">Buscar Vagas</a>
+            <a href="#" onclick="navigateTo('empresas'); return false;" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 transition-colors">Para Empresas</a>
+            <a href="#" onclick="navigateTo('instituicoes'); return false;" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 transition-colors">Instituições</a>
             <div class="pt-4 flex flex-col gap-3 px-3">
-                <button class="w-full text-brand-blue font-medium hover:bg-gray-50 py-2.5 border border-brand-blue rounded-lg transition-colors">Entrar</button>
-                <button class="w-full bg-brand-blue hover:bg-brand-accent text-white py-2.5 rounded-lg font-medium transition-colors shadow-sm">
+                <button onclick="navigateTo('login')" class="w-full text-brand-blue font-medium hover:bg-gray-50 py-2.5 border border-brand-blue rounded-lg transition-colors">Entrar</button>
+                <button onclick="navigateTo('cadastro')" class="w-full bg-brand-blue hover:bg-brand-accent text-white py-2.5 rounded-lg font-medium transition-colors shadow-sm">
                     Cadastrar Currículo
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="gradient-bg text-white py-20 lg:py-28">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl md:text-5xl font-bold mb-6 tracking-tight">
-                Encontre vagas em empresas que <br class="hidden md:block" />
-                <span class="text-brand-gold">respeitam seus princípios</span>
-            </h2>
-            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light">
-                Conectamos profissionais qualificados a empregadores, instituições educacionais e de saúde que garantem o Sábado livre.
+    <!-- PÁGINA: HOME (Lista de Vagas) -->
+    <div id="page-home" class="flex flex-col flex-grow">
+        <!-- Hero Section -->
+        <section class="gradient-bg text-white py-20 lg:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 tracking-tight">
+                    Encontre vagas em empresas que <br class="hidden md:block" />
+                    <span class="text-brand-gold">respeitam seus princípios</span>
+                </h2>
+                <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light">
+                    Conectamos profissionais qualificados a empregadores, instituições educacionais e de saúde que garantem o Sábado livre.
+                </p>
+
+                <!-- Barra de Busca -->
+                <div class="bg-white p-2 rounded-xl shadow-lg max-w-4xl mx-auto flex flex-col md:flex-row gap-2">
+                    <div class="flex-1 flex items-center bg-gray-50 rounded-lg px-4 py-3 border border-gray-100">
+                        <i class="fa-solid fa-magnifying-glass text-gray-400 mr-3"></i>
+                        <input type="text" id="searchInput" placeholder="Cargo, palavra-chave ou empresa..." class="bg-transparent border-none outline-none w-full text-gray-800 placeholder-gray-400">
+                    </div>
+                    <div class="flex-1 flex items-center bg-gray-50 rounded-lg px-4 py-3 border border-gray-100 mt-2 md:mt-0">
+                        <i class="fa-solid fa-location-dot text-gray-400 mr-3"></i>
+                        <input type="text" id="locationInput" placeholder="Cidade ou 'Home Office'" class="bg-transparent border-none outline-none w-full text-gray-800 placeholder-gray-400">
+                    </div>
+                    <button onclick="searchJobs()" class="bg-brand-gold hover:bg-yellow-600 text-brand-blue font-bold px-8 py-3 rounded-lg mt-2 md:mt-0 transition-colors w-full md:w-auto">
+                        Buscar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content: Vagas -->
+        <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+            <div class="flex justify-between items-end mb-8 border-b border-gray-200 pb-4">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800">Vagas Recentes</h3>
+                    <p class="text-gray-500 mt-1" id="jobCountText">Carregando vagas...</p>
+                </div>
+                <div class="hidden sm:block">
+                    <select class="bg-white border border-gray-300 text-gray-700 py-2 px-4 rounded-lg outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all">
+                        <option>Mais recentes</option>
+                        <option>Maior salário</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid de Vagas -->
+            <div id="jobsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- As vagas serão renderizadas aqui via JavaScript -->
+            </div>
+
+            <div id="noResults" class="hidden text-center py-16">
+                <i class="fa-solid fa-folder-open text-5xl text-gray-300 mb-4"></i>
+                <h4 class="text-xl font-medium text-gray-600">Nenhuma vaga encontrada</h4>
+                <p class="text-gray-500 mt-2">Tente ajustar seus termos de busca.</p>
+                <button onclick="resetSearch()" class="mt-4 text-brand-blue hover:underline font-medium">Ver todas as vagas</button>
+            </div>
+        </main>
+
+        <!-- Seção de Valores -->
+        <section class="bg-brand-light py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm">
+                        <div class="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-blue text-2xl">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800 mb-2">Sábado Livre Garantido</h4>
+                        <p class="text-gray-600 text-sm">Todas as empresas cadastradas passam por moderação para garantir o respeito à guarda do Sábado.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm">
+                        <div class="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-blue text-2xl">
+                            <i class="fa-solid fa-church"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800 mb-2">Instituições Denominacionais</h4>
+                        <p class="text-gray-600 text-sm">Acesso direto a vagas em colégios, hospitais, clínicas e na rede de comunicação da igreja.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm">
+                        <div class="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-blue text-2xl">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800 mb-2">Networking Cristão</h4>
+                        <p class="text-gray-600 text-sm">Trabalhe em ambientes onde seus valores são compartilhados e construa relacionamentos sólidos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PÁGINA: PARA EMPRESAS -->
+    <div id="page-empresas" class="hidden flex-col flex-grow relative bg-gray-50">
+        <!-- Botão Voltar -->
+        <button onclick="navigateTo('home')" class="absolute top-4 left-4 md:top-6 md:left-6 text-white/90 hover:text-white flex items-center gap-2 font-medium transition-colors z-10 text-sm md:text-base">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+        </button>
+
+        <section class="bg-brand-blue text-white pt-14 md:pt-16 pb-4 md:pb-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-2 md:mt-0">
+                <h2 class="text-xl md:text-3xl font-bold mb-1 md:mb-2">Anuncie suas vagas</h2>
+                <p class="text-xs md:text-base text-gray-300 max-w-2xl mx-auto leading-tight">Encontre profissionais qualificados que compartilham dos princípios da sua empresa.</p>
+            </div>
+        </section>
+        <main class="flex-grow max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8 w-full flex flex-col justify-center">
+            <div class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4 md:mb-6"><i class="fa-solid fa-building mr-2 text-brand-gold"></i> Cadastro de Empresa</h3>
+                <form onsubmit="alert('Simulação: Solicitação de cadastro enviada com sucesso!'); navigateTo('home'); return false;" class="space-y-3 md:space-y-5">
+                    <div>
+                        <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Nome da Empresa</label>
+                        <input type="text" required class="w-full border border-gray-300 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-sm md:text-base focus:ring-2 focus:ring-brand-blue outline-none">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5">
+                        <div>
+                            <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">CNPJ</label>
+                            <input type="text" placeholder="00.000.000/0000-00" required class="w-full border border-gray-300 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-sm md:text-base focus:ring-2 focus:ring-brand-blue outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">E-mail Corporativo</label>
+                            <input type="email" required class="w-full border border-gray-300 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-sm md:text-base focus:ring-2 focus:ring-brand-blue outline-none">
+                        </div>
+                    </div>
+                    <div class="bg-brand-light p-3 md:p-4 rounded-lg mt-2 md:mt-4 text-[11px] md:text-sm text-brand-blue font-medium border border-brand-gold/50 leading-snug">
+                        <i class="fa-solid fa-circle-info mr-1"></i>
+                        A empresa compromete-se a respeitar a guarda do Sábado para as vagas anunciadas na plataforma.
+                    </div>
+                    <button type="submit" class="w-full bg-brand-gold text-brand-blue font-bold py-2.5 md:py-3.5 rounded-lg mt-4 md:mt-6 hover:bg-yellow-600 transition-colors shadow-sm text-sm md:text-base">
+                        Solicitar Acesso
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- PÁGINA: INSTITUIÇÕES -->
+    <div id="page-instituicoes" class="hidden flex-col flex-grow">
+        <section class="bg-brand-accent text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold mb-4">Área Exclusiva para Instituições Denominacionais</h2>
+                <p class="text-lg text-gray-200 max-w-2xl mx-auto">Hospitais, Clínicas, Escolas, Universidades e Sedes Administrativas da IASD.</p>
+            </div>
+        </section>
+        <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full text-center flex flex-col justify-center items-center">
+            <div class="w-24 h-24 bg-brand-blue/5 rounded-full flex items-center justify-center mb-6">
+                <i class="fa-solid fa-church text-5xl text-brand-blue"></i>
+            </div>
+            <h3 class="text-3xl font-bold text-gray-800 mb-4">Portal Oficial da Rede</h3>
+            <p class="text-gray-600 mb-8 max-w-xl mx-auto text-lg">
+                Representantes de instituições oficiais devem fazer login com as credenciais administrativas para gerenciar o quadro de vagas da sua respectiva unidade e receber os currículos.
             </p>
+            <button onclick="navigateTo('login')" class="bg-brand-blue text-white px-8 py-3.5 rounded-lg font-medium hover:bg-brand-accent transition-colors shadow-lg shadow-brand-blue/20 text-lg flex items-center gap-3">
+                <i class="fa-solid fa-lock"></i> Acessar Painel Institucional
+            </button>
+        </main>
+    </div>
 
-            <!-- Barra de Busca -->
-            <div class="bg-white p-2 rounded-xl shadow-lg max-w-4xl mx-auto flex flex-col md:flex-row gap-2">
-                <div class="flex-1 flex items-center bg-gray-50 rounded-lg px-4 py-3 border border-gray-100">
-                    <i class="fa-solid fa-magnifying-glass text-gray-400 mr-3"></i>
-                    <input type="text" id="searchInput" placeholder="Cargo, palavra-chave ou empresa..." class="bg-transparent border-none outline-none w-full text-gray-800 placeholder-gray-400">
+    <!-- PÁGINA: LOGIN (100% Dedicada) -->
+    <div id="page-login" class="hidden flex-col flex-grow items-center justify-center py-6 md:py-12 px-4 bg-gray-50 relative">
+        <!-- Botão Voltar -->
+        <button onclick="navigateTo('home')" class="absolute top-4 left-4 md:top-6 md:left-6 text-gray-500 hover:text-brand-blue flex items-center gap-2 font-medium transition-colors text-sm md:text-base">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+        </button>
+
+        <div class="max-w-md w-full bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+            <div class="text-center mb-6 md:mb-8">
+                <h2 class="text-xl md:text-2xl font-bold text-gray-800">Acesse sua conta</h2>
+                <p class="text-gray-500 text-xs md:text-sm mt-1">Bem-vindo de volta ao Vagas para Sabatistas</p>
+            </div>
+            <form onsubmit="alert('Simulação: Login efetuado!'); navigateTo('home'); return false;" class="space-y-4 md:space-y-5">
+                <div>
+                    <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                    <input type="email" placeholder="seu@email.com" required class="w-full border border-gray-300 rounded-lg px-3 py-2 md:px-4 md:py-2.5 text-sm focus:ring-2 focus:ring-brand-blue outline-none transition-all">
                 </div>
-                <div class="flex-1 flex items-center bg-gray-50 rounded-lg px-4 py-3 border border-gray-100 mt-2 md:mt-0">
-                    <i class="fa-solid fa-location-dot text-gray-400 mr-3"></i>
-                    <input type="text" id="locationInput" placeholder="Cidade ou 'Home Office'" class="bg-transparent border-none outline-none w-full text-gray-800 placeholder-gray-400">
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="block text-xs md:text-sm font-medium text-gray-700">Senha</label>
+                        <a href="#" class="text-[11px] md:text-xs text-brand-accent hover:underline font-medium">Esqueceu a senha?</a>
+                    </div>
+                    <input type="password" placeholder="••••••••" required class="w-full border border-gray-300 rounded-lg px-3 py-2 md:px-4 md:py-2.5 text-sm focus:ring-2 focus:ring-brand-blue outline-none transition-all">
                 </div>
-                <button onclick="searchJobs()" class="bg-brand-gold hover:bg-yellow-600 text-brand-blue font-bold px-8 py-3 rounded-lg mt-2 md:mt-0 transition-colors w-full md:w-auto">
-                    Buscar
+                <button type="submit" class="w-full bg-brand-blue text-white font-bold py-2.5 md:py-3 rounded-lg mt-4 md:mt-6 hover:bg-brand-accent transition-colors shadow-sm text-sm md:text-base">
+                    Entrar
                 </button>
+            </form>
+            <div class="mt-6 md:mt-8 text-center text-xs md:text-sm text-gray-600 border-t border-gray-100 pt-4 md:pt-6">
+                Ainda não tem uma conta? <br>
+                <button onclick="navigateTo('cadastro')" class="text-brand-accent hover:underline font-bold mt-1">Cadastre seu currículo grátis</button>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Main Content: Vagas -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
-        <div class="flex justify-between items-end mb-8 border-b border-gray-200 pb-4">
-            <div>
-                <h3 class="text-2xl font-bold text-gray-800">Vagas Recentes</h3>
-                <p class="text-gray-500 mt-1" id="jobCountText">Carregando vagas...</p>
+    <!-- PÁGINA: CADASTRO DE CURRÍCULO (100% Dedicada) -->
+    <div id="page-cadastro" class="hidden flex-col flex-grow items-center justify-center py-6 md:py-12 px-4 bg-gray-50 relative">
+        <!-- Botão Voltar -->
+        <button onclick="navigateTo('home')" class="absolute top-4 left-4 md:top-6 md:left-6 text-gray-500 hover:text-brand-blue flex items-center gap-2 font-medium transition-colors text-sm md:text-base">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+        </button>
+
+        <div class="max-w-2xl w-full bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+            <div class="text-center mb-5 md:mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-brand-blue">Cadastre seu Currículo</h2>
+                <p class="text-gray-500 text-xs md:text-sm mt-1 md:mt-2">Dê o primeiro passo para encontrar a vaga ideal que respeita seus princípios.</p>
             </div>
-            <div class="hidden sm:block">
-                <select class="bg-white border border-gray-300 text-gray-700 py-2 px-4 rounded-lg outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all">
-                    <option>Mais recentes</option>
-                    <option>Maior salário</option>
-                </select>
-            </div>
-        </div>
-
-        <!-- Grid de Vagas -->
-        <div id="jobsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- As vagas serão renderizadas aqui via JavaScript -->
-        </div>
-
-        <div id="noResults" class="hidden text-center py-16">
-            <i class="fa-solid fa-folder-open text-5xl text-gray-300 mb-4"></i>
-            <h4 class="text-xl font-medium text-gray-600">Nenhuma vaga encontrada</h4>
-            <p class="text-gray-500 mt-2">Tente ajustar seus termos de busca.</p>
-            <button onclick="resetSearch()" class="mt-4 text-brand-blue hover:underline font-medium">Ver todas as vagas</button>
-        </div>
-    </main>
-
-    <!-- Seção de Valores -->
-    <section class="bg-brand-light py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                <div class="bg-white p-8 rounded-2xl shadow-sm">
-                    <div class="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-blue text-2xl">
-                        <i class="fa-solid fa-calendar-check"></i>
+            
+            <form onsubmit="alert('Simulação: Conta criada com sucesso!'); navigateTo('home'); return false;" class="space-y-4 md:space-y-6">
+                <!-- Seção 1: Dados Pessoais -->
+                <div>
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 border-b border-gray-100 pb-1 md:pb-2 mb-3 md:mb-4"><i class="fa-regular fa-id-card text-brand-gold mr-2"></i>Dados Pessoais</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Nome Completo</label>
+                            <input type="text" required class="w-full border border-gray-300 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-sm focus:ring-2 focus:ring-brand-blue outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                            <input type="email" required class="w-full border border-gray-300 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-sm focus:ring-2 focus:ring-brand-blue outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">WhatsApp / Telefone</label>
+                            <input type="tel" placeholder="(00) 00000-0000" required class="w-full border border-gray-300 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-sm focus:ring-2 focus:ring-brand-blue outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Senha</label>
+                            <input type="password" required class="w-full border border-gray-300 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-sm focus:ring-2 focus:ring-brand-blue outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Confirme a Senha</label>
+                            <input type="password" required class="w-full border border-gray-300 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-sm focus:ring-2 focus:ring-brand-blue outline-none">
+                        </div>
                     </div>
-                    <h4 class="text-lg font-bold text-gray-800 mb-2">Sábado Livre Garantido</h4>
-                    <p class="text-gray-600 text-sm">Todas as empresas cadastradas passam por moderação para garantir o respeito à guarda do Sábado.</p>
                 </div>
-                <div class="bg-white p-8 rounded-2xl shadow-sm">
-                    <div class="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-blue text-2xl">
-                        <i class="fa-solid fa-church"></i>
+
+                <!-- Seção 2: Perfil Profissional -->
+                <div class="pt-2 md:pt-4">
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 border-b border-gray-100 pb-1 md:pb-2 mb-3 md:mb-4"><i class="fa-solid fa-briefcase text-brand-gold mr-2"></i>Perfil Profissional</h3>
+                    <div class="space-y-3 md:space-y-4">
+                        <div>
+                            <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Área de Atuação</label>
+                            <select class="w-full border border-gray-300 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-sm focus:ring-2 focus:ring-brand-blue outline-none bg-white">
+                                <option value="">Selecione sua área...</option>
+                                <option value="educacao">Educação / Ensino</option>
+                                <option value="saude">Saúde / Enfermagem / Medicina</option>
+                                <option value="tecnologia">Tecnologia (TI)</option>
+                                <option value="administracao">Administração / Financeiro</option>
+                                <option value="comunicacao">Comunicação / Design</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Anexar Currículo</label>
+                            <div class="mt-1 flex justify-center px-4 pt-3 pb-4 md:px-6 md:pt-5 md:pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:bg-gray-50 transition-colors">
+                                <div class="space-y-1 text-center">
+                                    <i class="fa-solid fa-cloud-arrow-up text-2xl md:text-3xl text-gray-400 mb-1 md:mb-2"></i>
+                                    <div class="flex text-xs md:text-sm text-gray-600 justify-center">
+                                        <label for="file-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-brand-blue hover:text-brand-accent focus-within:outline-none">
+                                            <span>Faça o upload do arquivo</span>
+                                            <input id="file-upload" name="file-upload" type="file" class="sr-only">
+                                        </label>
+                                    </div>
+                                    <p class="text-[10px] md:text-xs text-gray-500">PDF ou DOC até 5MB</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h4 class="text-lg font-bold text-gray-800 mb-2">Instituições Denominacionais</h4>
-                    <p class="text-gray-600 text-sm">Acesso direto a vagas em colégios, hospitais, clínicas e na rede de comunicação da igreja.</p>
                 </div>
-                <div class="bg-white p-8 rounded-2xl shadow-sm">
-                    <div class="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-blue text-2xl">
-                        <i class="fa-solid fa-handshake"></i>
-                    </div>
-                    <h4 class="text-lg font-bold text-gray-800 mb-2">Networking Cristão</h4>
-                    <p class="text-gray-600 text-sm">Trabalhe em ambientes onde seus valores são compartilhados e construa relacionamentos sólidos.</p>
-                </div>
-            </div>
+
+                <button type="submit" class="w-full bg-brand-gold text-brand-blue font-bold text-sm md:text-lg py-3 md:py-4 rounded-lg mt-4 hover:bg-yellow-600 transition-colors shadow-md">
+                    Concluir Cadastro
+                </button>
+            </form>
         </div>
-    </section>
+    </div>
 
     <!-- Footer -->
-    <footer class="bg-brand-blue text-white py-12 mt-auto">
+    <footer id="main-footer" class="bg-brand-blue text-white py-12 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-6">
                 <div class="flex items-center gap-3">
                     <i class="fa-solid fa-hands-holding-circle text-2xl text-brand-gold"></i>
                     <div>
-                        <h1 class="text-lg font-bold text-white leading-tight">Rede Talentos</h1>
-                        <span class="text-[10px] text-brand-gold font-medium tracking-wider uppercase">Adventistas</span>
+                        <h1 class="text-lg font-bold text-white leading-tight">Vagas para</h1>
+                        <span class="text-[10px] text-brand-gold font-medium tracking-wider uppercase">Sabatistas</span>
                     </div>
                 </div>
                 <div class="text-gray-400 text-sm text-center md:text-left">
                     Este é um projeto independente para a comunidade. Não somos a representação oficial da IASD.<br>
-                    &copy; 2026 Rede Talentos Adventistas. Todos os direitos reservados.
+                    &copy; 2026 vagasparasabatistas.com.br. Todos os direitos reservados.
                 </div>
                 <div class="flex gap-4">
                     <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-blue transition-colors">
@@ -439,6 +624,49 @@
                     e.target.reset();
                 }, 1500);
             }, 1000);
+        }
+
+        // --- Sistema de Navegação SPA (Single Page Application) ---
+        function navigateTo(pageId) {
+            // Arrays com as páginas disponíveis
+            const pages = ['home', 'empresas', 'instituicoes', 'login', 'cadastro'];
+
+            // Controle de visibilidade do Header e Footer
+            const mainHeader = document.getElementById('main-header');
+            const mainFooter = document.getElementById('main-footer');
+            
+            if (pageId === 'login' || pageId === 'cadastro' || pageId === 'empresas') {
+                if(mainHeader) mainHeader.classList.add('hidden');
+                if(mainFooter) mainFooter.classList.add('hidden');
+            } else {
+                if(mainHeader) mainHeader.classList.remove('hidden');
+                if(mainFooter) mainFooter.classList.remove('hidden');
+            }
+
+            // Esconde todas as páginas e remove classes de flexbox
+            pages.forEach(page => {
+                const element = document.getElementById('page-' + page);
+                if(element) {
+                    element.classList.add('hidden');
+                    element.classList.remove('flex', 'flex-col', 'flex-grow');
+                }
+            });
+
+            // Mostra a página correta e reaplica as classes de layout flexível (para empurrar o footer pra baixo)
+            const activePage = document.getElementById('page-' + pageId);
+            if(activePage) {
+                activePage.classList.remove('hidden');
+                activePage.classList.add('flex', 'flex-col', 'flex-grow');
+            }
+
+            // Fecha o menu mobile se estiver aberto
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                toggleMobileMenu();
+            }
+            
+            // Rola a tela para o topo para a sensação de trocar de página ser mais real
+            window.scrollTo(0, 0);
         }
 
         // Inicialização
