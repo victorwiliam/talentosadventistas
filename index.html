@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rede Adventista de Talentos | Vagas</title>
+    <!-- Tailwind CSS para estilização refinada -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0F2C59',      // Azul institucional (lembra a marca oficial)
+                            gold: '#DAC0A3',      // Dourado para detalhes
+                            light: '#F8F0E5',     // Fundo suave
+                            accent: '#1D5D9B'     // Azul secundário
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Transições suaves e customizações extra */
+        body { background-color: #f3f4f6; }
+        .job-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+        .gradient-bg {
+            background: linear-gradient(rgba(15, 44, 89, 0.85), rgba(15, 44, 89, 0.95)), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Navegação -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="resetSearch()">
+                    <i class="fa-solid fa-hands-holding-circle text-3xl text-brand-blue"></i>
+                    <div>
+                        <h1 class="text-xl font-bold text-brand-blue leading-tight">Rede Talentos</h1>
+                        <span class="text-xs text-gray-500 font-medium tracking-wider uppercase">Adventistas</span>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-600 hover:text-brand-blue font-medium transition-colors">Buscar Vagas</a>
+                    <a href="#" class="text-gray-600 hover:text-brand-blue font-medium transition-colors">Para Empresas</a>
+                    <a href="#" class="text-gray-600 hover:text-brand-blue font-medium transition-colors">Instituições</a>
+                </nav>
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="text-brand-blue font-medium hover:text-brand-accent transition-colors">Entrar</button>
+                    <button class="bg-brand-blue hover:bg-brand-accent text-white px-5 py-2.5 rounded-lg font-medium transition-colors shadow-sm">
+                        Cadastrar Currículo
+                    </button>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-600 hover:text-brand-blue">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6 tracking-tight">
+                Encontre vagas em empresas que <br class="hidden md:block" />
+                <span class="text-brand-gold">respeitam seus princípios</span>
+            </h2>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light">
+                Conectamos profissionais qualificados a empregadores, instituições educacionais e de saúde que garantem o Sábado livre.
+            </p>
+
+            <!-- Barra de Busca -->
+            <div class="bg-white p-2 rounded-xl shadow-lg max-w-4xl mx-auto flex flex-col md:flex-row gap-2">
+                <div class="flex-1 flex items-center bg-gray-50 rounded-lg px-4 py-3 border border-gray-100">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400 mr-3"></i>
+                    <input type="text" id="searchInput" placeholder="Cargo, palavra-chave ou empresa..." class="bg-transparent border-none outline-none w-full text-gray-800 placeholder-gray-400">
+                </div>
+                <div class="flex-1 flex items-center bg-gray-50 rounded-lg px-4 py-3 border border-gray-100 mt-2 md:mt-0">
+                    <i class="fa-solid fa-location-dot text-gray-400 mr-3"></i>
+                    <input type="text" id="locationInput" placeholder="Cidade ou 'Home Office'" class="bg-transparent border-none outline-none w-full text-gray-800 placeholder-gray-400">
+                </div>
+                <button onclick="searchJobs()" class="bg-brand-gold hover:bg-yellow-600 text-brand-blue font-bold px-8 py-3 rounded-lg mt-2 md:mt-0 transition-colors w-full md:w-auto">
+                    Buscar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content: Vagas -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+        <div class="flex justify-between items-end mb-8 border-b border-gray-200 pb-4">
+            <div>
+                <h3 class="text-2xl font-bold text-gray-800">Vagas Recentes</h3>
+                <p class="text-gray-500 mt-1" id="jobCountText">Carregando vagas...</p>
+            </div>
+            <div class="hidden sm:block">
+                <select class="bg-white border border-gray-300 text-gray-700 py-2 px-4 rounded-lg outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all">
+                    <option>Mais recentes</option>
+                    <option>Maior salário</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Grid de Vagas -->
+        <div id="jobsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- As vagas serão renderizadas aqui via JavaScript -->
+        </div>
+
+        <div id="noResults" class="hidden text-center py-16">
+            <i class="fa-solid fa-folder-open text-5xl text-gray-300 mb-4"></i>
+            <h4 class="text-xl font-medium text-gray-600">Nenhuma vaga encontrada</h4>
+            <p class="text-gray-500 mt-2">Tente ajustar seus termos de busca.</p>
+            <button onclick="resetSearch()" class="mt-4 text-brand-blue hover:underline font-medium">Ver todas as vagas</button>
+        </div>
+    </main>
+
+    <!-- Seção de Valores -->
+    <section class="bg-brand-light py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-8 rounded-2xl shadow-sm">
+                    <div class="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-blue text-2xl">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800 mb-2">Sábado Livre Garantido</h4>
+                    <p class="text-gray-600 text-sm">Todas as empresas cadastradas passam por moderação para garantir o respeito à guarda do Sábado.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm">
+                    <div class="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-blue text-2xl">
+                        <i class="fa-solid fa-church"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800 mb-2">Instituições Denominacionais</h4>
+                    <p class="text-gray-600 text-sm">Acesso direto a vagas em colégios, hospitais, clínicas e na rede de comunicação da igreja.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm">
+                    <div class="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-blue text-2xl">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800 mb-2">Networking Cristão</h4>
+                    <p class="text-gray-600 text-sm">Trabalhe em ambientes onde seus valores são compartilhados e construa relacionamentos sólidos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-blue text-white py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-hands-holding-circle text-2xl text-brand-gold"></i>
+                    <div>
+                        <h1 class="text-lg font-bold text-white leading-tight">Rede Talentos</h1>
+                        <span class="text-[10px] text-brand-gold font-medium tracking-wider uppercase">Adventistas</span>
+                    </div>
+                </div>
+                <div class="text-gray-400 text-sm text-center md:text-left">
+                    Este é um projeto independente para a comunidade. Não somos a representação oficial da IASD.<br>
+                    &copy; 2026 Rede Talentos Adventistas. Todos os direitos reservados.
+                </div>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-blue transition-colors">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-blue transition-colors">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Aplicação Simulado -->
+    <div id="applyModal" class="fixed inset-0 bg-black/60 z-[100] hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl transform transition-all">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Candidatar-se à vaga</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <p class="text-gray-600 mb-6" id="modalJobInfo"></p>
+            <form onsubmit="submitApplication(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Seu Nome</label>
+                        <input type="text" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                        <input type="email" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Anexar Currículo (PDF)</label>
+                        <input type="file" class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-brand-light file:text-brand-blue hover:file:bg-gray-200">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-brand-blue text-white font-bold py-3 rounded-lg mt-8 hover:bg-brand-accent transition-colors">
+                    Enviar Candidatura
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lógica JavaScript Simulação Node.js/Backend -->
+    <script>
+        // Simulando dados que viriam de um banco de dados via Node.js
+        const jobsDatabase = [
+            {
+                id: 1,
+                title: "Professor(a) de Matemática - Ensino Médio",
+                company: "Educação Adventista",
+                location: "São Paulo, SP",
+                type: "Presencial",
+                salary: "R$ 4.500 - R$ 6.000",
+                postedAt: "Há 2 dias",
+                institutionType: "Institucional"
+            },
+            {
+                id: 2,
+                title: "Desenvolvedor(a) Front-end (React/Node)",
+                company: "Tech Solutions (Empresa Adventista)",
+                location: "Home Office",
+                type: "Remoto",
+                salary: "A combinar",
+                postedAt: "Hoje",
+                institutionType: "Empresa Privada"
+            },
+            {
+                id: 3,
+                title: "Enfermeiro(a) Chefe - UTI",
+                company: "Hospital Adventista de Manaus",
+                location: "Manaus, AM",
+                type: "Presencial",
+                salary: "R$ 6.200 + Benefícios",
+                postedAt: "Há 1 semana",
+                institutionType: "Institucional"
+            },
+            {
+                id: 4,
+                title: "Designer Gráfico / Audiovisual",
+                company: "Rede Novo Tempo de Comunicação",
+                location: "Jacareí, SP",
+                type: "Híbrido",
+                salary: "R$ 3.800",
+                postedAt: "Há 3 dias",
+                institutionType: "Institucional"
+            },
+            {
+                id: 5,
+                title: "Auxiliar Administrativo Financeiro",
+                company: "CPB - Casa Publicadora Brasileira",
+                location: "Tatuí, SP",
+                type: "Presencial",
+                salary: "R$ 2.500",
+                postedAt: "Há 5 dias",
+                institutionType: "Institucional"
+            },
+            {
+                id: 6,
+                title: "Analista de Marketing Digital",
+                company: "Agência Kerygma",
+                location: "Home Office",
+                type: "Remoto",
+                salary: "R$ 3.500 - R$ 4.500",
+                postedAt: "Hoje",
+                institutionType: "Empresa Privada"
+            }
+        ];
+
+        const jobsContainer = document.getElementById('jobsContainer');
+        const jobCountText = document.getElementById('jobCountText');
+        const noResults = document.getElementById('noResults');
+
+        // Função para renderizar os cards
+        function renderJobs(jobs) {
+            jobsContainer.innerHTML = ''; // Limpa o container
+            
+            if (jobs.length === 0) {
+                jobsContainer.classList.add('hidden');
+                noResults.classList.remove('hidden');
+                jobCountText.textContent = `0 vagas encontradas`;
+                return;
+            }
+
+            jobsContainer.classList.remove('hidden');
+            noResults.classList.add('hidden');
+            jobCountText.textContent = `Mostrando ${jobs.length} vaga(s)`;
+
+            jobs.forEach(job => {
+                const card = document.createElement('div');
+                card.className = 'job-card bg-white rounded-xl p-6 border border-gray-100 shadow-sm transition-all duration-300 flex flex-col h-full';
+                
+                // Definir ícone e cor da badge dependendo do tipo de instituição
+                const badgeColor = job.institutionType === 'Institucional' ? 'bg-brand-blue text-white' : 'bg-brand-light text-brand-blue';
+                const badgeIcon = job.institutionType === 'Institucional' ? 'fa-church' : 'fa-building';
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full ${badgeColor}">
+                            <i class="fa-solid ${badgeIcon} text-[10px]"></i>
+                            ${job.institutionType}
+                        </span>
+                        <button class="text-gray-300 hover:text-red-500 transition-colors">
+                            <i class="fa-regular fa-heart text-xl"></i>
+                        </button>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800 mb-1 leading-tight">${job.title}</h4>
+                    <div class="text-brand-accent font-medium text-sm mb-4">${job.company}</div>
+                    
+                    <div class="space-y-2 mb-6 flex-grow">
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fa-solid fa-location-dot w-5 text-center mr-2 text-gray-400"></i>
+                            ${job.location}
+                        </div>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fa-solid fa-briefcase w-5 text-center mr-2 text-gray-400"></i>
+                            ${job.type}
+                        </div>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fa-solid fa-money-bill w-5 text-center mr-2 text-gray-400"></i>
+                            ${job.salary}
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between mt-auto">
+                        <span class="text-xs text-gray-400 font-medium">
+                            <i class="fa-regular fa-clock mr-1"></i> ${job.postedAt}
+                        </span>
+                        <button onclick="openModal('${job.title}', '${job.company}')" class="bg-brand-blue/5 text-brand-blue hover:bg-brand-blue hover:text-white px-4 py-2 rounded-lg font-medium text-sm transition-colors">
+                            Ver Vaga
+                        </button>
+                    </div>
+                `;
+                jobsContainer.appendChild(card);
+            });
+        }
+
+        // Função de busca e filtro
+        function searchJobs() {
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+            const locationInput = document.getElementById('locationInput').value.toLowerCase();
+
+            const filteredJobs = jobsDatabase.filter(job => {
+                const matchTitleOrCompany = job.title.toLowerCase().includes(searchInput) || 
+                                            job.company.toLowerCase().includes(searchInput);
+                const matchLocation = job.location.toLowerCase().includes(locationInput) ||
+                                      job.type.toLowerCase().includes(locationInput);
+                
+                return matchTitleOrCompany && matchLocation;
+            });
+
+            renderJobs(filteredJobs);
+        }
+
+        // Resetar busca
+        function resetSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('locationInput').value = '';
+            renderJobs(jobsDatabase);
+        }
+
+        // --- Lógica do Modal ---
+        const modal = document.getElementById('applyModal');
+        const modalJobInfo = document.getElementById('modalJobInfo');
+
+        function openModal(title, company) {
+            modalJobInfo.innerHTML = `Candidatando-se para <strong>${title}</strong> em <strong>${company}</strong>.`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        function submitApplication(e) {
+            e.preventDefault();
+            // Simulação de envio para um backend Node.js
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Enviando...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Sucesso!';
+                btn.classList.replace('bg-brand-blue', 'bg-green-500');
+                
+                setTimeout(() => {
+                    closeModal();
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('bg-green-500', 'bg-brand-blue');
+                    btn.disabled = false;
+                    e.target.reset();
+                }, 1500);
+            }, 1000);
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            renderJobs(jobsDatabase);
+        });
+    </script>
+</body>
+</html>
